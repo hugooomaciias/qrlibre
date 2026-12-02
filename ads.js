@@ -7,11 +7,11 @@
    El mismo script carga el aviso de cookies de Google en todas las páginas.
    ===================================================================== */
 window.ADS_CONFIG={
-  client:'ca-pub-XXXXXXXXXXXXXXXX',
+  client:'ca-pub-6712425307360985',
   slots:{
-    left:'0000000000',   // columna izquierda 160×600
-    right:'0000000000',  // columna derecha 160×600
-    mobile:'0000000000'  // banner horizontal en móvil/tablet
+    left:'5976351915',   // columna izquierda 160×600
+    right:'8410943568',  // columna derecha 160×600
+    mobile:'4346916339'  // banner horizontal en móvil/tablet
   }
 };
 {
