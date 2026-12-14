@@ -1,0 +1,57 @@
+<!--{"title":"Qué tamaño debe tener un código QR para imprimirlo — HazTuQR","description":"Tamaño mínimo de un QR según la distancia de lectura, margen, contraste, formato de archivo y resolución. Guía práctica para imprimir códigos QR que se lean a la primera.","layout":"article","short":"Tamaño para imprimir","h1":"Qué tamaño debe tener un código QR para imprimirlo","lead":"Un QR demasiado pequeño, sin margen o con poco contraste es la causa número uno de que «no funcione». Estas son las medidas y comprobaciones que conviene hacer antes de mandar nada a imprenta.","minutes":6}-->
+<h2>La regla rápida: tamaño según la distancia</h2>
+<p>La referencia más usada en impresión es sencilla: <strong>el lado del QR debe medir al menos una décima parte de la distancia desde la que se escaneará</strong>. Si alguien lo va a leer a 1 metro, el código debería medir unos 10 cm de lado.</p>
+<table>
+  <thead><tr><th>Dónde se usa</th><th>Distancia de lectura</th><th>Tamaño mínimo orientativo</th></tr></thead>
+  <tbody>
+    <tr><td>Tarjeta de visita, etiqueta de producto</td><td>10–20 cm</td><td>2 × 2 cm</td></tr>
+    <tr><td>Folleto, carta de restaurante, mesa</td><td>20–40 cm</td><td>3–4 cm</td></tr>
+    <tr><td>Cartel en pared o escaparate</td><td>1–2 m</td><td>10–20 cm</td></tr>
+    <tr><td>Vehículo, lona o valla</td><td>3–5 m</td><td>30–50 cm</td></tr>
+  </tbody>
+</table>
+<p>Por debajo de <strong>2 cm</strong> muchos móviles empiezan a tener problemas, sobre todo con poca luz. Si el espacio es muy pequeño, reduce el contenido del QR (un enlace más corto) para que los cuadraditos sean más grandes.</p>
+
+<h2>El contenido también cuenta</h2>
+<p>Un QR no siempre tiene el mismo número de cuadraditos (llamados <em>módulos</em>). Cuanto más información guarda, más módulos necesita, y a igual tamaño impreso cada módulo es más pequeño. Un enlace corto genera un código «limpio» que se lee bien incluso pequeño; un texto largo o un enlace con muchos parámetros genera un código denso que necesita más tamaño.</p>
+<div class="tip"><p><strong>Consejo:</strong> si tu enlace es muy largo, usa una dirección más corta de tu propia web (por ejemplo, <code>tunegocio.es/carta</code>) en lugar de copiar un enlace kilométrico.</p></div>
+
+<!--AD-->
+
+<h2>No te olvides del margen blanco</h2>
+<p>Alrededor del código tiene que haber una franja vacía, llamada <strong>zona de silencio</strong>. El estándar de los códigos QR recomienda un margen de <strong>4 módulos</strong> por cada lado. Sin ese margen, el lector del móvil no distingue dónde empieza el código, sobre todo si hay texto, fotos o bordes justo al lado.</p>
+<p>En el generador de HazTuQR lo controlas con el ajuste «Margen». Para pantallas basta con 2; <strong>para imprimir, súbelo a 4</strong>, o deja tú ese espacio libre en el diseño.</p>
+
+<h2>Contraste: oscuro sobre claro</h2>
+<ul>
+  <li>Usa siempre un <strong>código oscuro sobre fondo claro</strong>. Muchos lectores no leen bien los códigos invertidos (claro sobre oscuro).</li>
+  <li>Puedes usar colores de tu marca, pero que haya mucha diferencia de luminosidad: azul marino, granate o verde oscuro sobre blanco funcionan bien; amarillo sobre blanco, no.</li>
+  <li>Evita poner el QR sobre una foto o un degradado. Si el diseño lo exige, colócalo dentro de un recuadro blanco.</li>
+</ul>
+
+<h2>Qué formato de archivo usar</h2>
+<table>
+  <thead><tr><th>Formato</th><th>Para qué</th></tr></thead>
+  <tbody>
+    <tr><td><strong>SVG</strong></td><td>Imprenta, cartelería y diseño. Es vectorial: se amplía a cualquier tamaño sin perder nitidez. Es el que prefieren las imprentas.</td></tr>
+    <tr><td><strong>PNG</strong></td><td>Web, redes sociales, presentaciones y documentos. Si lo usas para imprimir, descárgalo grande.</td></tr>
+  </tbody>
+</table>
+<p>Si imprimes desde un PNG, calcula la resolución: a <strong>300 ppp</strong> (calidad de impresión habitual), un código de 5 cm necesita unos 600 píxeles de lado, y uno de 10 cm, unos 1.200. El generador permite descargar el PNG hasta 3.000 píxeles.</p>
+
+<h2>El material y el lugar</h2>
+<ul>
+  <li><strong>Brillos:</strong> el plastificado brillante y los cristales reflejan la luz y pueden «borrar» parte del código. Mejor acabado mate.</li>
+  <li><strong>Superficies curvas:</strong> en botellas o tazas, el código se deforma. Hazlo más pequeño respecto a la curva o colócalo en la parte más plana.</li>
+  <li><strong>Exterior:</strong> el sol destiñe las tintas. Si va a estar a la intemperie, usa vinilo o impresión resistente a UV.</li>
+  <li><strong>Altura:</strong> colócalo entre la cintura y los ojos. Nadie quiere agacharse o estirarse para escanear.</li>
+</ul>
+
+<h2>Comprueba antes de imprimir cientos</h2>
+<ol>
+  <li>Imprime <strong>una prueba</strong> al tamaño real, en el mismo papel o material.</li>
+  <li>Escanéala con <strong>al menos dos móviles</strong> (uno antiguo, si puedes) y con poca luz.</li>
+  <li>Pruébala desde la <strong>distancia real</strong> a la que la leerá la gente.</li>
+  <li>Confirma que abre <strong>exactamente</strong> lo que esperas.</li>
+</ol>
+<p>Cinco minutos de prueba evitan reimprimir una tirada entera.</p>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generador de QR para WiFi gratis — HazTuQR</title>
+<meta name="description" content="Crea gratis un código QR para tu red WiFi: tus invitados o clientes se conectan escaneándolo, sin teclear la contraseña. Sin registro y sin caducidad.">
+<link rel="canonical" href="https://haztuqr.es/qr-wifi.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HazTuQR">
+<meta property="og:title" content="Generador de QR para WiFi gratis — HazTuQR">
+<meta property="og:description" content="Crea gratis un código QR para tu red WiFi: tus invitados o clientes se conectan escaneándolo, sin teclear la contraseña. Sin registro y sin caducidad.">
+<meta property="og:url" content="https://haztuqr.es/qr-wifi.html">
+<meta property="og:image" content="https://haztuqr.es/marca/haztuqr-icono-1024.png">
+<meta property="og:locale" content="es_ES">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#ecedef">
+<link rel="stylesheet" href="styles.css">
+<script src="i18n.js"></script>
+</head>
+<body data-qr-type="wifi">
+<header>
+  <a class="logo" href="index.html"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>HazTuQR</a>
+  <nav><a href="index.html">Generador</a><a href="index.html#tipos">Tipos de QR</a><a href="guias.html">Guías</a><a href="sobre-nosotros.html">Sobre nosotros</a></nav>
+</header>
+
+<div class="shell solo">
+  <main>
+    <nav class="crumbs" aria-label="Migas de pan"><a href="index.html">Inicio</a><span>›</span><a href="index.html#tipos">Tipos de QR</a><span>›</span><span>QR para WiFi</span></nav>
+    <h1>Generador de QR para WiFi gratis</h1>
+    <p class="lead">Escribe el nombre de tu red y la contraseña, y descarga un código que conecta cualquier móvil a tu WiFi con solo apuntar la cámara.</p>
+    <div class="tags"><span>100% gratis</span><span>Sin registro</span><span>No caduca nunca</span><span>Sin marca de agua</span><span>Con tu logo</span><span>PNG y SVG</span></div>
+    <div class="tool">
+      <div class="form">
+        <div class="types" id="types" role="group" aria-label="Tipo de QR"></div>
+        <div id="fields"></div>
+        <details class="opt" open>
+          <summary>Personalizar diseño</summary>
+          <div class="opts">
+            <div><label for="fg">Color del código</label><div class="color"><input type="color" id="fg" value="#111111"><span id="fgv">#111111</span></div></div>
+            <div><label for="bg">Color de fondo</label><div class="color"><input type="color" id="bg" value="#ffffff"><span id="bgv">#ffffff</span></div></div>
+            <div><label for="style-b">Estilo</label><div class="sel" id="style"></div></div>
+            <div><label for="ecc-b">Tolerancia a daños</label><div class="sel" id="ecc"></div></div>
+            <div><label for="size">Tamaño PNG: <span id="sizev">1000</span> px</label><input type="range" id="size" min="300" max="3000" step="100" value="1000"></div>
+            <div><label for="margin">Margen: <span id="marginv">2</span></label><input type="range" id="margin" min="0" max="6" value="2"></div>
+            <div class="logo-up">
+              <label for="logo">Logo en el centro</label>
+              <label class="drop" id="drop">
+                <span class="ic" id="logoic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></span>
+                <span class="tx" id="logotx">Sube o arrastra tu logo<small>PNG, JPG, SVG o WEBP · se queda en tu navegador</small></span>
+                <button type="button" class="x" id="logorm" hidden>Quitar</button>
+                <input type="file" id="logo" accept="image/png,image/jpeg,image/svg+xml,image/webp,image/gif">
+              </label>
+              <div class="logo-opts" id="logoopts">
+                <div><label for="lsize">Tamaño del logo: <span id="lsizev">22</span>%</label><input type="range" id="lsize" min="12" max="30" value="22"></div>
+                <label class="sw" for="lbg">Fondo detrás del logo<input type="checkbox" id="lbg" checked><i></i></label>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="prev">
+        <div class="qrbox" id="qrbox" aria-live="polite"></div>
+        <p class="warn" id="warn"></p>
+        <div class="btns">
+          <button class="btn main" id="dlpng">Descargar PNG</button>
+          <button class="btn" id="dlsvg">Descargar SVG</button>
+          <button class="btn" id="copy">Copiar imagen</button>
+        </div>
+        <p class="note">Se genera en tu navegador. No guardamos nada.</p>
+      </div>
+    </div>
+
+    <div class="prose"><p class="note-en" data-only="en">This guide is currently available in Spanish only. The QR generator and menus are fully translated.</p><h2>Qué hace un QR de WiFi</h2>
+<p>Un QR de WiFi guarda tres datos: el <strong>nombre de la red</strong> (SSID), la <strong>contraseña</strong> y el <strong>tipo de seguridad</strong>. Cuando alguien lo escanea con la cámara del móvil, el teléfono le ofrece unirse a esa red directamente. Nadie tiene que deletrear una contraseña larga ni copiarla de una pegatina medio borrada.</p>
+<p>Funciona en iPhone (con la app Cámara) y en la gran mayoría de móviles Android actuales, sin instalar ninguna aplicación.</p>
+
+<h2>Cómo crearlo paso a paso</h2>
+<ol>
+  <li><strong>Nombre de la red:</strong> escríbelo exactamente como aparece en la lista de redes del móvil. Respeta mayúsculas, guiones y espacios: «MiCasa_5G» y «micasa_5g» son redes distintas.</li>
+  <li><strong>Contraseña:</strong> cópiala tal cual. Si tu router está recién instalado, suele venir en una etiqueta en la parte de abajo.</li>
+  <li><strong>Seguridad:</strong> casi todas las redes domésticas y de negocio usan <strong>WPA/WPA2</strong> (también vale para WPA3 en la mayoría de móviles). Elige «WEP» solo si tu router es muy antiguo y «Sin contraseña» si la red es abierta.</li>
+  <li><strong>Prueba antes de imprimir:</strong> escanéalo con dos móviles distintos, a ser posible un iPhone y un Android, y comprueba que se conectan.</li>
+</ol>
+
+<div class="tip"><p><strong>Tu contraseña no sale de tu navegador.</strong> El código se genera en tu propio dispositivo: HazTuQR no recibe ni guarda el nombre de tu red ni su contraseña.</p></div>
+
+<aside class="ad in" data-slot="inline" aria-label="Publicidad"><small>Publicidad</small><div class="slot">Espacio publicitario</div></aside>
+
+<h2>Ideas para usarlo</h2>
+<ul>
+  <li><strong>En casa:</strong> un pequeño cartel en la entrada o en la nevera para las visitas.</li>
+  <li><strong>En una cafetería o restaurante:</strong> en la mesa, junto al QR de la carta, o en la barra. Así el personal no tiene que repetir la contraseña cada cinco minutos.</li>
+  <li><strong>En un alojamiento turístico:</strong> en la guía de bienvenida o en un marco junto al router. Es de lo primero que buscan los huéspedes al llegar.</li>
+  <li><strong>En una oficina o sala de reuniones:</strong> para la red de invitados, separada de la red interna.</li>
+</ul>
+
+<h2>Consejos de seguridad</h2>
+<p>Quien escanee el código tendrá tu contraseña, igual que si se la dijeras en voz alta. Por eso:</p>
+<ul>
+  <li>Si tu router lo permite, crea una <strong>red de invitados</strong> y genera el QR solo para esa red. Tus dispositivos personales quedan en otra red aparte.</li>
+  <li>En un local, coloca el QR dentro, no en un escaparate que se vea desde la calle.</li>
+  <li>Si cambias la contraseña del WiFi, el QR antiguo dejará de funcionar: genera uno nuevo y sustituye los carteles.</li>
+</ul>
+
+<h2>Si no se conecta</h2>
+<ul>
+  <li><strong>El móvil lee el QR pero no conecta:</strong> casi siempre es el nombre de la red o la contraseña con una letra distinta. Revisa mayúsculas y espacios al final.</li>
+  <li><strong>Tienes dos redes (2,4 GHz y 5 GHz) con nombres distintos:</strong> cada una necesita su propio QR, o usa la que tenga mejor cobertura en la zona donde pondrás el cartel.</li>
+  <li><strong>La red está oculta:</strong> algunos móviles no se unen bien a redes ocultas desde un QR. Si puedes, hazla visible.</li>
+</ul>
+<p>Si lo vas a imprimir, echa un vistazo a la guía sobre <a href="guia-tamano-qr-imprimir.html">qué tamaño debe tener un QR</a> para que se lea bien desde lejos.</p>
+
+<div class="faq">
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Funciona con WPA3?</summary><p>En la mayoría de móviles actuales sí: elige WPA/WPA2 y el teléfono negociará la seguridad con el router. Si algún dispositivo antiguo no conecta, puede que no sea compatible con WPA3.</p></details>
+<details><summary>¿Caduca el código?</summary><p>No. Los datos van dentro del propio QR. Solo dejará de funcionar si cambias el nombre de la red o la contraseña.</p></details>
+<details><summary>¿Puedo poner el logo de mi negocio?</summary><p>Sí, en «Personalizar diseño». Al añadir un logo, la tolerancia a daños sube a «Máxima» para que el código se siga leyendo bien.</p></details>
+</div>
+</div>
+    <section class="related"><h2>Guías relacionadas</h2><div class="cards"><a href="guia-tamano-qr-imprimir.html"><strong>Qué tamaño debe tener un QR para imprimirlo</strong><span>Medidas mínimas, margen, contraste y formato de archivo.</span></a><a href="guia-qr-estatico-vs-dinamico.html"><strong>QR estático o dinámico: diferencias</strong><span>Por qué algunos QR dejan de funcionar al dejar de pagar.</span></a><a href="guia-qr-restaurante.html"><strong>Cómo poner la carta de tu restaurante en un QR</strong><span>Paso a paso, con errores habituales que conviene evitar.</span></a></div></section>
+  </main>
+</div>
+<footer class="site-foot">
+  <div class="cols">
+    <div><a class="logo" href="index.html"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>HazTuQR</a><p>Generador de códigos QR gratuito, sin registro y sin caducidad. Hecho en Málaga.</p></div>
+    <div><h3>Generadores</h3><ul><li><a href="qr-wifi.html">QR para WiFi</a></li><li><a href="qr-whatsapp.html">QR para WhatsApp</a></li><li><a href="qr-enlace.html">QR para un enlace</a></li><li><a href="qr-email.html">QR para email</a></li><li><a href="qr-telefono.html">QR para llamar</a></li><li><a href="qr-texto.html">QR de texto</a></li></ul></div>
+    <div><h3>Guías</h3><ul><li><a href="guia-tamano-qr-imprimir.html">Qué tamaño debe tener un QR para imprimirlo</a></li><li><a href="guia-qr-estatico-vs-dinamico.html">QR estático o dinámico: diferencias</a></li><li><a href="guia-qr-restaurante.html">Cómo poner la carta de tu restaurante en un QR</a></li><li><a href="guia-qr-tarjeta-visita.html">Cómo añadir un QR a tu tarjeta de visita</a></li><li><a href="guia-escanear-qr.html">Cómo escanear un código QR en iPhone y Android</a></li><li><a href="guias.html">Ver todas las guías</a></li></ul></div>
+    <div><h3>HazTuQR</h3><ul><li><a href="sobre-nosotros.html">Sobre nosotros</a></li><li><a href="aviso-legal.html">Aviso legal</a></li><li><a href="privacidad.html">Privacidad y cookies</a></li></ul></div>
+  </div>
+  <p class="copy">© 2026 HazTuQR · haztuqr.es</p>
+</footer>
+<div class="toast" id="toast"></div>
+<script src="ads.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="generator.js"></script>
+</body>
+</html>

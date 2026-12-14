@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /content/
+Disallow: /tools/
+
+Sitemap: https://haztuqr.es/sitemap.xml
