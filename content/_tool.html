@@ -1,0 +1,40 @@
+    <div class="tool">
+      <div class="form">
+        <div class="types" id="types" role="group" aria-label="Tipo de QR"></div>
+        <div id="fields"></div>
+        <details class="opt" open>
+          <summary>Personalizar diseño</summary>
+          <div class="opts">
+            <div><label for="fg">Color del código</label><div class="color"><input type="color" id="fg" value="#111111"><span id="fgv">#111111</span></div></div>
+            <div><label for="bg">Color de fondo</label><div class="color"><input type="color" id="bg" value="#ffffff"><span id="bgv">#ffffff</span></div></div>
+            <div><label for="style-b">Estilo</label><div class="sel" id="style"></div></div>
+            <div><label for="ecc-b">Tolerancia a daños</label><div class="sel" id="ecc"></div></div>
+            <div><label for="size">Tamaño PNG: <span id="sizev">1000</span> px</label><input type="range" id="size" min="300" max="3000" step="100" value="1000"></div>
+            <div><label for="margin">Margen: <span id="marginv">2</span></label><input type="range" id="margin" min="0" max="6" value="2"></div>
+            <div class="logo-up">
+              <label for="logo">Logo en el centro</label>
+              <label class="drop" id="drop">
+                <span class="ic" id="logoic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></span>
+                <span class="tx" id="logotx">Sube o arrastra tu logo<small>PNG, JPG, SVG o WEBP · se queda en tu navegador</small></span>
+                <button type="button" class="x" id="logorm" hidden>Quitar</button>
+                <input type="file" id="logo" accept="image/png,image/jpeg,image/svg+xml,image/webp,image/gif">
+              </label>
+              <div class="logo-opts" id="logoopts">
+                <div><label for="lsize">Tamaño del logo: <span id="lsizev">22</span>%</label><input type="range" id="lsize" min="12" max="30" value="22"></div>
+                <label class="sw" for="lbg">Fondo detrás del logo<input type="checkbox" id="lbg" checked><i></i></label>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="prev">
+        <div class="qrbox" id="qrbox" aria-live="polite"></div>
+        <p class="warn" id="warn"></p>
+        <div class="btns">
+          <button class="btn main" id="dlpng">Descargar PNG</button>
+          <button class="btn" id="dlsvg">Descargar SVG</button>
+          <button class="btn" id="copy">Copiar imagen</button>
+        </div>
+        <p class="note">Se genera en tu navegador. No guardamos nada.</p>
+      </div>
+    </div>

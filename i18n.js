@@ -9,11 +9,10 @@
 (function(){
 const EN={
 /* --- Comunes --- */
-'QRLibre — Generador QR gratis':'QRLibre — Free QR code generator',
-'Genera códigos QR gratis, sin registro y sin caducidad. URL, WiFi, WhatsApp, email y más. Descarga en PNG o SVG.':'Create QR codes for free, no sign-up and no expiry. URL, WiFi, WhatsApp, email and more. Download as PNG or SVG.',
+'HazTuQR — Generador de códigos QR gratis, sin registro':'HazTuQR — Free QR code generator, no sign-up',
+'Crea códigos QR gratis, sin registro y sin caducidad: enlaces, WiFi, WhatsApp, email y más. Personaliza colores, añade tu logo y descarga en PNG o SVG.':'Create QR codes for free, no sign-up and no expiry: links, WiFi, WhatsApp, email and more. Customize colours, add your logo and download as PNG or SVG.',
 'Cómo funciona':'How it works','Por qué gratis':'Why free','Preguntas':'FAQ','Contacto':'Contact','Generador':'Generator',
 'Publicidad':'Advertising','Espacio publicitario':'Ad space','Espacio publicitario · 728 × 90':'Ad space · 728 × 90',
-'© 2026 QRLibre · Generador de códigos QR gratuito ·':'© 2026 QRLibre · Free QR code generator ·',
 'Privacidad y cookies':'Privacy & cookies','← Volver al generador':'← Back to the generator','Idioma':'Language',
 /* --- Portada --- */
 'Crea tu código QR gratis. Sin registro. Para siempre.':'Create your QR code for free. No sign-up. Forever.',
@@ -37,7 +36,7 @@ const EN={
 'Caducidad':'Expiry','Nunca':'Never','Al cancelar':'When you cancel','Marca de agua':'Watermark','Ninguna':'None','En plan gratis':'On free plan',
 'Preguntas frecuentes':'Frequently asked questions',
 '¿De verdad es gratis? ¿Dónde está la trampa?':'Is it really free? What’s the catch?',
-'No hay trampa. La web se mantiene con los anuncios de los laterales. Tú no pagas nada, ni ahora ni después.':'There’s no catch. The site is funded by the ads on the sides. You pay nothing, now or later.',
+'No hay trampa. La web se mantiene con publicidad. Tú no pagas nada, ni ahora ni después.':'There’s no catch. The site is funded by advertising. You pay nothing, now or later.',
 '¿Mi código QR dejará de funcionar algún día?':'Will my QR code ever stop working?',
 'No. Tus datos van dentro del propio código, no dependen de nuestro servidor. Aunque esta web desapareciera, tu QR seguiría funcionando.':'No. Your data is inside the code itself and doesn’t depend on our server. Even if this site disappeared, your QR would keep working.',
 '¿Puedo usarlo para mi negocio o para imprimir?':'Can I use it for my business or for print?',
@@ -69,7 +68,6 @@ const EN={
 'Ese archivo no es una imagen':'That file isn’t an image','El logo pesa demasiado (máx. 5 MB)':'The logo is too large (max. 5 MB)',
 'No se pudo leer la imagen':'Couldn’t read the image','Tolerancia subida a Máxima para que el QR se lea con el logo':'Error correction raised to Maximum so the QR scans with the logo',
 /* --- Contacto --- */
-'Contacto — QRLibre':'Contact — QRLibre',
 'Escríbenos: sugerencias, problemas con un código QR o propuestas de publicidad.':'Write to us: suggestions, problems with a QR code or advertising proposals.',
 'Hablemos':'Let’s talk',
 '¿Una idea para mejorar la web, un QR que no se lee bien o quieres anunciarte aquí? Escríbenos y te respondemos en un plazo de 48 horas laborables.':'An idea to improve the site, a QR that won’t scan, or want to advertise here? Write to us and we’ll reply within 48 working hours.',
@@ -83,13 +81,91 @@ const EN={
 'Necesitamos que aceptes la política de privacidad.':'Please accept the privacy policy.','Enviando…':'Sending…',
 '¡Mensaje enviado! Te responderemos pronto.':'Message sent! We’ll reply soon.',
 /* --- Privacidad (el texto legal va en bloques ES/EN dentro de la página) --- */
-'Privacidad y cookies — QRLibre':'Privacy & cookies — QRLibre',
-'Política de privacidad y cookies de QRLibre: qué datos tratamos, para qué y cómo ejercer tus derechos.':'QRLibre privacy and cookie policy: what data we process, why, and how to exercise your rights.',
+'Privacidad y cookies — HazTuQR':'Privacy & cookies — HazTuQR',
+'Política de privacidad y cookies de HazTuQR: qué datos tratamos, para qué y cómo ejercer tus derechos.':'HazTuQR privacy and cookie policy: what data we process, why, and how to exercise your rights.',
 'Secciones':'Sections','Cambiar preferencias de cookies':'Change cookie preferences',
-'El gestor de cookies aún no está activo. Mientras tanto, puedes borrar las cookies desde los ajustes de tu navegador.':'The cookie manager isn’t active yet. Meanwhile, you can delete cookies from your browser settings.'
+'El gestor de cookies aún no está activo. Mientras tanto, puedes borrar las cookies desde los ajustes de tu navegador.':'The cookie manager isn’t active yet. Meanwhile, you can delete cookies from your browser settings.',
+/* --- Páginas de contenido (guías, tipos, sobre nosotros) --- */
+"Tipos de QR":"QR types",
+"Guías":"Guides",
+"Sobre nosotros":"About",
+"Aviso legal":"Legal notice",
+"Inicio":"Home",
+"Migas de pan":"Breadcrumb",
+"Generador de códigos QR gratuito, sin registro y sin caducidad. Hecho en Málaga.":"Free QR code generator, no sign-up and no expiry. Made in Málaga.",
+"Generadores":"Generators",
+"Ver todas las guías":"See all guides",
+"QR para WiFi":"WiFi QR",
+"QR para WhatsApp":"WhatsApp QR",
+"QR para un enlace":"Link QR",
+"QR para email":"Email QR",
+"QR para llamar":"Phone call QR",
+"QR de texto":"Text QR",
+"Que tus invitados se conecten sin teclear la contraseña.":"Let guests connect without typing the password.",
+"Abre un chat contigo con un mensaje ya escrito.":"Opens a chat with you, message already typed.",
+"Lleva a tu web, carta, formulario o perfil.":"Leads to your website, menu, form or profile.",
+"Prepara un correo con destinatario y asunto.":"Prepares an email with recipient and subject.",
+"Una llamada a tu número con un solo toque.":"A call to your number with one tap.",
+"Un mensaje que se lee sin conexión a internet.":"A message that can be read offline.",
+"Generador de QR para WiFi gratis":"Free WiFi QR code generator",
+"Escribe el nombre de tu red y la contraseña, y descarga un código que conecta cualquier móvil a tu WiFi con solo apuntar la cámara.":"Enter your network name and password, and download a code that connects any phone to your WiFi just by pointing the camera.",
+"Generador de QR para WhatsApp gratis":"Free WhatsApp QR code generator",
+"Quien lo escanee abrirá un chat contigo en WhatsApp, con un mensaje ya preparado. Sin guardar tu número en la agenda y sin errores al teclearlo.":"Whoever scans it opens a WhatsApp chat with you, with a message ready to send. No saving your number, no typos.",
+"Generador de QR para enlaces gratis":"Free link QR code generator",
+"Pega una dirección web y obtén un código que la abre al escanearlo: tu página, tu carta, un formulario, un vídeo o tu perfil en redes sociales.":"Paste a web address and get a code that opens it when scanned: your website, menu, a form, a video or your social profile.",
+"Generador de QR para email gratis":"Free email QR code generator",
+"Al escanearlo se abre la aplicación de correo con el destinatario, el asunto y el mensaje ya escritos. La otra persona solo tiene que enviarlo.":"Scanning it opens the email app with the recipient, subject and message already filled in. They just hit send.",
+"Generador de QR para llamar por teléfono":"Phone call QR code generator",
+"Quien lo escanee verá tu número listo para llamar. Un toque y empieza la llamada, sin teclear ni equivocarse de cifra.":"Whoever scans it sees your number ready to call. One tap and the call starts, no typing, no wrong digits.",
+"Generador de QR de texto gratis":"Free text QR code generator",
+"Guarda un mensaje dentro del código. Al escanearlo, el texto aparece en pantalla al momento, incluso sin conexión a internet.":"Store a message inside the code. When scanned, the text appears on screen instantly, even offline.",
+"Generador de QR para WiFi gratis — HazTuQR":"Free WiFi QR code generator — HazTuQR",
+"Generador de QR para WhatsApp gratis — HazTuQR":"Free WhatsApp QR code generator — HazTuQR",
+"Generador de QR para enlaces y webs gratis — HazTuQR":"Free link & website QR code generator — HazTuQR",
+"Generador de QR para email gratis — HazTuQR":"Free email QR code generator — HazTuQR",
+"Generador de QR para llamar por teléfono gratis — HazTuQR":"Free phone call QR code generator — HazTuQR",
+"Generador de QR de texto gratis — HazTuQR":"Free text QR code generator — HazTuQR",
+"Qué tamaño debe tener un QR para imprimirlo":"How big should a QR code be for print",
+"Medidas mínimas, margen, contraste y formato de archivo.":"Minimum sizes, margin, contrast and file format.",
+"QR estático o dinámico: diferencias":"Static vs dynamic QR codes",
+"Por qué algunos QR dejan de funcionar al dejar de pagar.":"Why some QR codes stop working when you stop paying.",
+"Cómo poner la carta de tu restaurante en un QR":"How to put your restaurant menu in a QR code",
+"Paso a paso, con errores habituales que conviene evitar.":"Step by step, with common mistakes to avoid.",
+"Cómo añadir un QR a tu tarjeta de visita":"How to add a QR code to your business card",
+"Qué enlazar, dónde colocarlo y a qué tamaño.":"What to link, where to place it and at what size.",
+"Cómo escanear un código QR en iPhone y Android":"How to scan a QR code on iPhone and Android",
+"Con la cámara, desde una foto y desde el ordenador.":"With the camera, from a photo and from a computer.",
+"Estafas con códigos QR: cómo detectarlas":"QR code scams: how to spot them",
+"Qué es el quishing y cómo protegerte.":"What quishing is and how to protect yourself.",
+"Guías relacionadas":"Related guides",
+"Sigue leyendo":"Keep reading",
+"Ir al generador":"Go to the generator",
+"Por":"By",
+"Crea tu código QR gratis, sin registro":"Create your QR code for free, no sign-up",
+"Crea el QR de tu carta gratis":"Create your menu QR for free",
+"Crea el QR para tu tarjeta":"Create the QR for your card",
+"Guías sobre códigos QR":"QR code guides",
+"Guías sobre códigos QR — HazTuQR":"QR code guides — HazTuQR",
+"Todo lo que conviene saber para crear, imprimir y usar códigos QR que funcionen a la primera. Escritas a partir de las dudas más habituales de quienes usan el generador.":"Everything you need to know to create, print and use QR codes that work first time. Based on the most common questions from people using the generator.",
+"Generadores por tipo":"Generators by type",
+"Cada uno con el generador ya preparado y consejos específicos.":"Each with the generator ready to go and specific tips.",
+"Un generador para cada uso":"A generator for every use",
+"Cada tipo de QR tiene su propia página con el generador ya preparado y una guía con ejemplos, consejos y los errores más comunes.":"Each QR type has its own page with the generator ready to go and a guide with examples, tips and common mistakes.",
+"Un código QR es solo un dibujo de tus datos. Muchas webs crean un QR que pasa por su servidor y lo desactivan si dejas de pagar. Los nuestros contienen directamente tu información: funcionan sin nosotros, para siempre. Te lo explicamos con detalle en la guía":"A QR code is just a drawing of your data. Many sites create a QR that goes through their server and switch it off if you stop paying. Ours contain your information directly: they work without us, forever. We explain it in detail in the guide",
+"QR estático o dinámico":"static vs dynamic QR",
+"Guías para sacarle partido a tu QR":"Guides to get the most out of your QR",
+"Lo que conviene saber antes de imprimir un código QR o ponerlo en tu negocio.":"What to know before printing a QR code or using it in your business.",
+"¿Quién está detrás de HazTuQR?":"Who is behind HazTuQR?",
+"Un desarrollador web de Málaga que no encontraba un generador gratuito que le sirviera. Te lo contamos en":"A web developer from Málaga who couldn’t find a free generator that worked for him. Read more in",
+"Sobre HazTuQR":"About HazTuQR",
+"Sobre nosotros — HazTuQR":"About — HazTuQR",
+"Un generador de códigos QR gratuito, hecho en Málaga por alguien que se cansó de que le cobraran por algo tan sencillo.":"A free QR code generator, made in Málaga by someone tired of being charged for something so simple.",
+"Aviso legal — HazTuQR":"Legal notice — HazTuQR",
+"Última actualización:":"Last updated:"
 };
 // Textos con partes variables (emails, etc.)
 const PATTERNS=[
+  [/^· Actualizado el (.+) · (\d+) min de lectura$/,'· Updated $1 · $2 min read'],
   [/^Se abrirá tu programa de correo\. Si no ocurre nada, escríbenos a (.+)\.$/,'Your email app will open. If nothing happens, write to us at $1.'],
   [/^No se pudo enviar\. Escríbenos directamente a (.+)\.$/,'Couldn’t send. Write to us directly at $1.']
 ];
@@ -97,7 +173,7 @@ const DICTS={en:EN};
 const ATTRS=['placeholder','aria-label','title','content'];
 
 let lang='es';
-try{lang=localStorage.getItem('qrlibre-lang')||''}catch(e){}
+try{lang=localStorage.getItem('haztuqr-lang')||''}catch(e){}
 if(!DICTS[lang]&&lang!=='es')lang=/^es\b/i.test(navigator.language||'es')?'es':'en';
 document.documentElement.lang=lang;
 
@@ -155,7 +231,7 @@ function apply(){
   document.documentElement.classList.remove('i18n-wait');
   document.dispatchEvent(new CustomEvent('langchange',{detail:lang}));
 }
-window.setLang=l=>{lang=l;try{localStorage.setItem('qrlibre-lang',l)}catch(e){}apply()};
+window.setLang=l=>{lang=l;try{localStorage.setItem('haztuqr-lang',l)}catch(e){}apply()};
 
 // Evita ver el español un instante al cargar en inglés
 if(lang!=='es'){document.documentElement.classList.add('i18n-wait');setTimeout(()=>document.documentElement.classList.remove('i18n-wait'),1500)}

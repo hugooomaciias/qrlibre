@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generador de QR para enlaces y webs gratis — HazTuQR</title>
+<meta name="description" content="Convierte cualquier enlace en un código QR gratis: tu web, tu carta, un formulario o tu perfil en redes. Personalízalo con colores y logo, sin registro.">
+<link rel="canonical" href="https://haztuqr.es/qr-enlace.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HazTuQR">
+<meta property="og:title" content="Generador de QR para enlaces y webs gratis — HazTuQR">
+<meta property="og:description" content="Convierte cualquier enlace en un código QR gratis: tu web, tu carta, un formulario o tu perfil en redes. Personalízalo con colores y logo, sin registro.">
+<meta property="og:url" content="https://haztuqr.es/qr-enlace.html">
+<meta property="og:image" content="https://haztuqr.es/marca/haztuqr-icono-1024.png">
+<meta property="og:locale" content="es_ES">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#ecedef">
+<link rel="stylesheet" href="styles.css">
+<script src="i18n.js"></script>
+</head>
+<body data-qr-type="url">
+<header>
+  <a class="logo" href="index.html"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>HazTuQR</a>
+  <nav><a href="index.html">Generador</a><a href="index.html#tipos">Tipos de QR</a><a href="guias.html">Guías</a><a href="sobre-nosotros.html">Sobre nosotros</a></nav>
+</header>
+
+<div class="shell solo">
+  <main>
+    <nav class="crumbs" aria-label="Migas de pan"><a href="index.html">Inicio</a><span>›</span><a href="index.html#tipos">Tipos de QR</a><span>›</span><span>QR para un enlace</span></nav>
+    <h1>Generador de QR para enlaces gratis</h1>
+    <p class="lead">Pega una dirección web y obtén un código que la abre al escanearlo: tu página, tu carta, un formulario, un vídeo o tu perfil en redes sociales.</p>
+    <div class="tags"><span>100% gratis</span><span>Sin registro</span><span>No caduca nunca</span><span>Sin marca de agua</span><span>Con tu logo</span><span>PNG y SVG</span></div>
+    <div class="tool">
+      <div class="form">
+        <div class="types" id="types" role="group" aria-label="Tipo de QR"></div>
+        <div id="fields"></div>
+        <details class="opt" open>
+          <summary>Personalizar diseño</summary>
+          <div class="opts">
+            <div><label for="fg">Color del código</label><div class="color"><input type="color" id="fg" value="#111111"><span id="fgv">#111111</span></div></div>
+            <div><label for="bg">Color de fondo</label><div class="color"><input type="color" id="bg" value="#ffffff"><span id="bgv">#ffffff</span></div></div>
+            <div><label for="style-b">Estilo</label><div class="sel" id="style"></div></div>
+            <div><label for="ecc-b">Tolerancia a daños</label><div class="sel" id="ecc"></div></div>
+            <div><label for="size">Tamaño PNG: <span id="sizev">1000</span> px</label><input type="range" id="size" min="300" max="3000" step="100" value="1000"></div>
+            <div><label for="margin">Margen: <span id="marginv">2</span></label><input type="range" id="margin" min="0" max="6" value="2"></div>
+            <div class="logo-up">
+              <label for="logo">Logo en el centro</label>
+              <label class="drop" id="drop">
+                <span class="ic" id="logoic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></span>
+                <span class="tx" id="logotx">Sube o arrastra tu logo<small>PNG, JPG, SVG o WEBP · se queda en tu navegador</small></span>
+                <button type="button" class="x" id="logorm" hidden>Quitar</button>
+                <input type="file" id="logo" accept="image/png,image/jpeg,image/svg+xml,image/webp,image/gif">
+              </label>
+              <div class="logo-opts" id="logoopts">
+                <div><label for="lsize">Tamaño del logo: <span id="lsizev">22</span>%</label><input type="range" id="lsize" min="12" max="30" value="22"></div>
+                <label class="sw" for="lbg">Fondo detrás del logo<input type="checkbox" id="lbg" checked><i></i></label>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="prev">
+        <div class="qrbox" id="qrbox" aria-live="polite"></div>
+        <p class="warn" id="warn"></p>
+        <div class="btns">
+          <button class="btn main" id="dlpng">Descargar PNG</button>
+          <button class="btn" id="dlsvg">Descargar SVG</button>
+          <button class="btn" id="copy">Copiar imagen</button>
+        </div>
+        <p class="note">Se genera en tu navegador. No guardamos nada.</p>
+      </div>
+    </div>
+
+    <div class="prose"><p class="note-en" data-only="en">This guide is currently available in Spanish only. The QR generator and menus are fully translated.</p><h2>Para qué sirve un QR con un enlace</h2>
+<p>Es el tipo de QR más usado. Lleva a cualquier dirección de internet, así que sirve para casi todo:</p>
+<ul>
+  <li>La <strong>web de tu negocio</strong> o una página concreta (horarios, ofertas, reservas).</li>
+  <li>La <strong>carta de un restaurante</strong>: lo explicamos paso a paso en <a href="guia-qr-restaurante.html">cómo poner tu carta en un QR</a>.</li>
+  <li>Un <strong>formulario</strong> de inscripción, una encuesta o una página para dejar opiniones.</li>
+  <li>Tus <strong>redes sociales</strong>, un vídeo de YouTube, un álbum de fotos o una lista de reproducción.</li>
+  <li>Un <strong>documento</strong> compartido: instrucciones de un producto, un manual o un catálogo.</li>
+</ul>
+
+<h2>Cómo crearlo</h2>
+<ol>
+  <li>Abre la página que quieres compartir y <strong>copia la dirección completa</strong> desde la barra del navegador.</li>
+  <li>Pégala en el campo «Dirección web». Si te olvidas del <code>https://</code>, el generador lo añade solo.</li>
+  <li>Personaliza los colores o añade tu logo si quieres, y descárgalo.</li>
+  <li><strong>Escanéalo antes de usarlo</strong> para confirmar que abre la página correcta.</li>
+</ol>
+
+<aside class="ad in" data-slot="inline" aria-label="Publicidad"><small>Publicidad</small><div class="slot">Espacio publicitario</div></aside>
+
+<h2>Consejos para que funcione mejor</h2>
+<h3>Cuanto más corto el enlace, mejor</h3>
+<p>Cada carácter del enlace añade cuadraditos al código. Un enlace muy largo (con parámetros de seguimiento, por ejemplo) genera un QR más denso, que cuesta más leer si se imprime pequeño. Si puedes, quita lo que sobra después del signo «?» o usa una dirección más corta de tu propia web.</p>
+<h3>Enlaza a una página que puedas cambiar tú</h3>
+<p>El QR no se puede modificar después de imprimirlo, pero la página a la que lleva sí. Si enlazas a una página de tu web (por ejemplo, <code>tunegocio.es/carta</code>) podrás actualizar su contenido cuando quieras sin reimprimir nada. Lo contamos con más detalle en <a href="guia-qr-estatico-vs-dinamico.html">QR estático o dinámico</a>.</p>
+<h3>Comprueba que la página se ve bien en el móvil</h3>
+<p>Casi todo el mundo escaneará el código con el teléfono. Una página pensada solo para ordenador, o un PDF muy pesado, da mala impresión y hace que la gente abandone.</p>
+
+<div class="faq">
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Puedo saber cuánta gente lo escanea?</summary><p>El QR en sí no cuenta escaneos. Si tienes analítica en tu web, puedes añadir al enlace un parámetro como <code>?origen=cartel</code> y verás esas visitas en tus estadísticas.</p></details>
+<details><summary>¿Qué pasa si la página deja de existir?</summary><p>El QR seguirá leyéndose, pero llevará a una página de error. Si cambias la dirección de tu web, configura una redirección desde la antigua.</p></details>
+<details><summary>¿Hay límite de usos o de escaneos?</summary><p>No. Puedes imprimirlo tantas veces como quieras y escanearlo sin límite, para siempre.</p></details>
+</div>
+</div>
+    <section class="related"><h2>Guías relacionadas</h2><div class="cards"><a href="guia-tamano-qr-imprimir.html"><strong>Qué tamaño debe tener un QR para imprimirlo</strong><span>Medidas mínimas, margen, contraste y formato de archivo.</span></a><a href="guia-qr-estatico-vs-dinamico.html"><strong>QR estático o dinámico: diferencias</strong><span>Por qué algunos QR dejan de funcionar al dejar de pagar.</span></a><a href="guia-qr-restaurante.html"><strong>Cómo poner la carta de tu restaurante en un QR</strong><span>Paso a paso, con errores habituales que conviene evitar.</span></a></div></section>
+  </main>
+</div>
+<footer class="site-foot">
+  <div class="cols">
+    <div><a class="logo" href="index.html"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>HazTuQR</a><p>Generador de códigos QR gratuito, sin registro y sin caducidad. Hecho en Málaga.</p></div>
+    <div><h3>Generadores</h3><ul><li><a href="qr-wifi.html">QR para WiFi</a></li><li><a href="qr-whatsapp.html">QR para WhatsApp</a></li><li><a href="qr-enlace.html">QR para un enlace</a></li><li><a href="qr-email.html">QR para email</a></li><li><a href="qr-telefono.html">QR para llamar</a></li><li><a href="qr-texto.html">QR de texto</a></li></ul></div>
+    <div><h3>Guías</h3><ul><li><a href="guia-tamano-qr-imprimir.html">Qué tamaño debe tener un QR para imprimirlo</a></li><li><a href="guia-qr-estatico-vs-dinamico.html">QR estático o dinámico: diferencias</a></li><li><a href="guia-qr-restaurante.html">Cómo poner la carta de tu restaurante en un QR</a></li><li><a href="guia-qr-tarjeta-visita.html">Cómo añadir un QR a tu tarjeta de visita</a></li><li><a href="guia-escanear-qr.html">Cómo escanear un código QR en iPhone y Android</a></li><li><a href="guias.html">Ver todas las guías</a></li></ul></div>
+    <div><h3>HazTuQR</h3><ul><li><a href="sobre-nosotros.html">Sobre nosotros</a></li><li><a href="aviso-legal.html">Aviso legal</a></li><li><a href="privacidad.html">Privacidad y cookies</a></li></ul></div>
+  </div>
+  <p class="copy">© 2026 HazTuQR · haztuqr.es</p>
+</footer>
+<div class="toast" id="toast"></div>
+<script src="ads.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="generator.js"></script>
+</body>
+</html>

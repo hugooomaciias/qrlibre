@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generador de QR para llamar por teléfono gratis — HazTuQR</title>
+<meta name="description" content="Crea gratis un código QR que inicia una llamada a tu número con un toque. Perfecto para carteles, vehículos de empresa y emergencias. Sin registro.">
+<link rel="canonical" href="https://haztuqr.es/qr-telefono.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HazTuQR">
+<meta property="og:title" content="Generador de QR para llamar por teléfono gratis — HazTuQR">
+<meta property="og:description" content="Crea gratis un código QR que inicia una llamada a tu número con un toque. Perfecto para carteles, vehículos de empresa y emergencias. Sin registro.">
+<meta property="og:url" content="https://haztuqr.es/qr-telefono.html">
+<meta property="og:image" content="https://haztuqr.es/marca/haztuqr-icono-1024.png">
+<meta property="og:locale" content="es_ES">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#ecedef">
+<link rel="stylesheet" href="styles.css">
+<script src="i18n.js"></script>
+</head>
+<body data-qr-type="tel">
+<header>
+  <a class="logo" href="index.html"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>HazTuQR</a>
+  <nav><a href="index.html">Generador</a><a href="index.html#tipos">Tipos de QR</a><a href="guias.html">Guías</a><a href="sobre-nosotros.html">Sobre nosotros</a></nav>
+</header>
+
+<div class="shell solo">
+  <main>
+    <nav class="crumbs" aria-label="Migas de pan"><a href="index.html">Inicio</a><span>›</span><a href="index.html#tipos">Tipos de QR</a><span>›</span><span>QR para llamar</span></nav>
+    <h1>Generador de QR para llamar por teléfono</h1>
+    <p class="lead">Quien lo escanee verá tu número listo para llamar. Un toque y empieza la llamada, sin teclear ni equivocarse de cifra.</p>
+    <div class="tags"><span>100% gratis</span><span>Sin registro</span><span>No caduca nunca</span><span>Sin marca de agua</span><span>Con tu logo</span><span>PNG y SVG</span></div>
+    <div class="tool">
+      <div class="form">
+        <div class="types" id="types" role="group" aria-label="Tipo de QR"></div>
+        <div id="fields"></div>
+        <details class="opt" open>
+          <summary>Personalizar diseño</summary>
+          <div class="opts">
+            <div><label for="fg">Color del código</label><div class="color"><input type="color" id="fg" value="#111111"><span id="fgv">#111111</span></div></div>
+            <div><label for="bg">Color de fondo</label><div class="color"><input type="color" id="bg" value="#ffffff"><span id="bgv">#ffffff</span></div></div>
+            <div><label for="style-b">Estilo</label><div class="sel" id="style"></div></div>
+            <div><label for="ecc-b">Tolerancia a daños</label><div class="sel" id="ecc"></div></div>
+            <div><label for="size">Tamaño PNG: <span id="sizev">1000</span> px</label><input type="range" id="size" min="300" max="3000" step="100" value="1000"></div>
+            <div><label for="margin">Margen: <span id="marginv">2</span></label><input type="range" id="margin" min="0" max="6" value="2"></div>
+            <div class="logo-up">
+              <label for="logo">Logo en el centro</label>
+              <label class="drop" id="drop">
+                <span class="ic" id="logoic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></span>
+                <span class="tx" id="logotx">Sube o arrastra tu logo<small>PNG, JPG, SVG o WEBP · se queda en tu navegador</small></span>
+                <button type="button" class="x" id="logorm" hidden>Quitar</button>
+                <input type="file" id="logo" accept="image/png,image/jpeg,image/svg+xml,image/webp,image/gif">
+              </label>
+              <div class="logo-opts" id="logoopts">
+                <div><label for="lsize">Tamaño del logo: <span id="lsizev">22</span>%</label><input type="range" id="lsize" min="12" max="30" value="22"></div>
+                <label class="sw" for="lbg">Fondo detrás del logo<input type="checkbox" id="lbg" checked><i></i></label>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="prev">
+        <div class="qrbox" id="qrbox" aria-live="polite"></div>
+        <p class="warn" id="warn"></p>
+        <div class="btns">
+          <button class="btn main" id="dlpng">Descargar PNG</button>
+          <button class="btn" id="dlsvg">Descargar SVG</button>
+          <button class="btn" id="copy">Copiar imagen</button>
+        </div>
+        <p class="note">Se genera en tu navegador. No guardamos nada.</p>
+      </div>
+    </div>
+
+    <div class="prose"><p class="note-en" data-only="en">This guide is currently available in Spanish only. The QR generator and menus are fully translated.</p><h2>Para qué sirve</h2>
+<p>Un QR de teléfono guarda tu número con el formato <code>tel:</code>. Al escanearlo, el móvil muestra el número y ofrece llamar. Es especialmente útil donde la gente tiene prisa o no puede apuntar nada:</p>
+<ul>
+  <li><strong>Vehículos de empresa</strong> (fontanería, cerrajería, mudanzas): el cliente lo escanea en un semáforo o aparcado.</li>
+  <li><strong>Carteles de «Se vende» o «Se alquila»</strong> en ventanas y balcones.</li>
+  <li><strong>Pegatinas en máquinas o instalaciones</strong> con el teléfono de mantenimiento o averías.</li>
+  <li><strong>Etiquetas de equipaje, llaves o mascotas</strong>, para que te llamen si alguien las encuentra.</li>
+</ul>
+
+<h2>Cómo crearlo</h2>
+<ol>
+  <li>Escribe tu número <strong>con el prefijo del país</strong>: <code>+34 600 123 456</code>. Así funcionará también si lo escanea alguien con un móvil extranjero.</li>
+  <li>Los espacios no importan: el generador los quita.</li>
+  <li>Descarga el código y pruébalo con otro teléfono antes de imprimirlo.</li>
+</ol>
+
+<aside class="ad in" data-slot="inline" aria-label="Publicidad"><small>Publicidad</small><div class="slot">Espacio publicitario</div></aside>
+
+<h2>Consejos</h2>
+<ul>
+  <li><strong>Pon también el número escrito</strong> junto al QR. Hay personas que prefieren marcarlo a mano o que no tienen la cámara a mano.</li>
+  <li><strong>En vehículos y escaparates, tamaño grande.</strong> Si se va a escanear a uno o dos metros, el QR debe medir al menos 10–20 cm de lado. Lo explicamos en la guía de <a href="guia-tamano-qr-imprimir.html">tamaño para imprimir</a>.</li>
+  <li><strong>¿Prefieres que te escriban?</strong> Para negocios suele funcionar mejor un <a href="qr-whatsapp.html">QR de WhatsApp</a>: el cliente puede escribirte aunque estés ocupado.</li>
+</ul>
+
+<div class="faq">
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿La llamada empieza sola?</summary><p>No. El móvil muestra el número y pregunta si quieres llamar. Nunca se hace una llamada sin que la persona lo confirme.</p></details>
+<details><summary>¿Funciona con números fijos?</summary><p>Sí, con cualquier número de teléfono: móvil, fijo o de atención al cliente.</p></details>
+</div>
+</div>
+    <section class="related"><h2>Guías relacionadas</h2><div class="cards"><a href="guia-tamano-qr-imprimir.html"><strong>Qué tamaño debe tener un QR para imprimirlo</strong><span>Medidas mínimas, margen, contraste y formato de archivo.</span></a><a href="guia-qr-estatico-vs-dinamico.html"><strong>QR estático o dinámico: diferencias</strong><span>Por qué algunos QR dejan de funcionar al dejar de pagar.</span></a><a href="guia-qr-restaurante.html"><strong>Cómo poner la carta de tu restaurante en un QR</strong><span>Paso a paso, con errores habituales que conviene evitar.</span></a></div></section>
+  </main>
+</div>
+<footer class="site-foot">
+  <div class="cols">
+    <div><a class="logo" href="index.html"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>HazTuQR</a><p>Generador de códigos QR gratuito, sin registro y sin caducidad. Hecho en Málaga.</p></div>
+    <div><h3>Generadores</h3><ul><li><a href="qr-wifi.html">QR para WiFi</a></li><li><a href="qr-whatsapp.html">QR para WhatsApp</a></li><li><a href="qr-enlace.html">QR para un enlace</a></li><li><a href="qr-email.html">QR para email</a></li><li><a href="qr-telefono.html">QR para llamar</a></li><li><a href="qr-texto.html">QR de texto</a></li></ul></div>
+    <div><h3>Guías</h3><ul><li><a href="guia-tamano-qr-imprimir.html">Qué tamaño debe tener un QR para imprimirlo</a></li><li><a href="guia-qr-estatico-vs-dinamico.html">QR estático o dinámico: diferencias</a></li><li><a href="guia-qr-restaurante.html">Cómo poner la carta de tu restaurante en un QR</a></li><li><a href="guia-qr-tarjeta-visita.html">Cómo añadir un QR a tu tarjeta de visita</a></li><li><a href="guia-escanear-qr.html">Cómo escanear un código QR en iPhone y Android</a></li><li><a href="guias.html">Ver todas las guías</a></li></ul></div>
+    <div><h3>HazTuQR</h3><ul><li><a href="sobre-nosotros.html">Sobre nosotros</a></li><li><a href="aviso-legal.html">Aviso legal</a></li><li><a href="privacidad.html">Privacidad y cookies</a></li></ul></div>
+  </div>
+  <p class="copy">© 2026 HazTuQR · haztuqr.es</p>
+</footer>
+<div class="toast" id="toast"></div>
+<script src="ads.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="generator.js"></script>
+</body>
+</html>
